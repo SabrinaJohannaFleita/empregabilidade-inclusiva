@@ -167,3 +167,17 @@ textarea {
   margin-top: 12px;
   font-weight: bold;
 }
+.btn-link {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--primary);
+  color: var(--primary-text);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.btn-link:hover {
+  opacity: 0.92;
+}
