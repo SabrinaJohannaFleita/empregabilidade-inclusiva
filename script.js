@@ -92,4 +92,4 @@ document.getElementById("formCandidatura").addEventListener("submit", (e) => {
 });
 
 carregarSelectVagas();
-renderizarVagas(); 
+renderizarVagas();  
