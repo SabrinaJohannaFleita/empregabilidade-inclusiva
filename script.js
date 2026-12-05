@@ -1,21 +1,35 @@
 const vagas = [
   {
-    titulo: "Auxiliar de Atendimento Comunitário",
-    categoria: "atendimento",
-    local: "Centro — Governador Celso Ramos/SC",
-    detalhe: "Jornada reduzida, assento ergonômico e apoio na leitura de telas."
+    titulo: "Programa Governador Mais Empregos (Prefeitura Municipal)",
+    categoria: "portais",
+    local: "Governador Celso Ramos/SC",
+    detalhe: "Canal oficial da Prefeitura com divulgação semanal de vagas locais no município, incluindo oportunidades para PCD e diversos níveis de escolaridade.",
+    fonte: "Prefeitura de Governador Celso Ramos",
+    link: "https://governadorcelsoramos.sc.gov.br/"
   },
   {
-    titulo: "Apoio Administrativo e Organização de Arquivos",
-    categoria: "administrativo",
-    local: "Palmas — Governador Celso Ramos/SC",
-    detalhe: "Ambiente climatizado, acesso por rampa e instruções passo a passo."
+    titulo: "Vagas para Pessoa com Deficiência (PCD) — Logística e Apoio",
+    categoria: "pcd",
+    local: "Governador Celso Ramos/SC",
+    detalhe: "Oportunidades divulgadas na região (como Auxiliar Logístico e Representante de Envios exclusivos para PCD) nos balcões locais e portais parceiros.",
+    fonte: "Portal SINE / Indeed Local",
+    link: "https://br.indeed.com/q-sine-l-governador-celso-ramos,-sc-vagas.html"
   },
   {
-    titulo: "Auxiliar de Serviços e Conservação Local",
-    categoria: "servicos",
-    local: "Areias de Baixo — Governador Celso Ramos/SC",
-    detalhe: "Rotina estruturada com pausas programadas e orientação presencial."
+    titulo: "Auxiliar de Logística e Expedição — Sem Experiência",
+    categoria: "sem-experiencia",
+    local: "Governador Celso Ramos/SC",
+    detalhe: "Vagas operacionais presenciais na região que não exigem experiência prévia, com benefícios e transporte fretado conforme disponibilidade das empresas locais.",
+    fonte: "Indeed — Governador Celso Ramos",
+    link: "https://br.indeed.com/l-governador-celso-ramos,-sc-vagas.html"
+  },
+  {
+    titulo: "Serviços Gerais, Atendimento e Jovem Aprendiz",
+    categoria: "sem-experiencia",
+    local: "Governador Celso Ramos/SC",
+    detalhe: "Listagem atualizada de oportunidades em comércio, conservação, recepção e programas de aprendizagem na cidade.",
+    fonte: "BNE — Vagas Governador Celso Ramos",
+    link: "https://www.bne.com.br/vagas-de-emprego-em-governador-celso-ramos-sc"
   }
 ];
 
@@ -38,7 +52,8 @@ function renderizarVagas(filtro = "todas") {
         <h3>${v.titulo}</h3>
         <p><strong>Local:</strong> ${v.local}</p>
         <p>${v.detalhe}</p>
-        <span class="badge">Acessível para PCD e idosos</span>
+        <p><strong>Fonte oficial / portal:</strong> ${v.fonte}</p>
+        <a class="btn-link" href="${v.link}" target="_blank" rel="noopener noreferrer">Acessar canal oficial ↗</a>
       </article>
     `
     )
@@ -71,10 +86,10 @@ document.getElementById("formCandidatura").addEventListener("submit", (e) => {
   const vaga = document.getElementById("vagaSelecionada").value;
   const msg = document.getElementById("msgSucesso");
   msg.style.display = "block";
-  msg.textContent = `Cadastro registrado para ${nome} na vaga "${vaga}". (Protótipo educacional — Atividade Extensionista II)`;
+  msg.textContent = `Solicitação de apoio registrada para ${nome} em "${vaga}". (Protótipo educacional — Atividade Extensionista II)`;
   e.target.reset();
   carregarSelectVagas();
 });
 
 carregarSelectVagas();
-renderizarVagas();
+renderizarVagas(); 
