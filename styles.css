@@ -181,3 +181,18 @@ textarea {
 .btn-link:hover {
   opacity: 0.92;
 }
+/* Modo Conforto visual (reduce el brillo y el deslumbramiento) */
+body.conforto-visual {
+  --bg: #f6f1e7;
+  --card-bg: #fcf9f2;
+  --text: #24292e;
+  --primary: #1f5a7a;
+  --primary-text: #ffffff;
+  --border: #d8cfc0;
+  line-height: 1.65;
+}
+
+body.conforto-visual .card p,
+body.conforto-visual .card li {
+  max-width: 70ch;
+}
