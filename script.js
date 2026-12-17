@@ -71,7 +71,13 @@ document.getElementById("btnFonteNormal").addEventListener("click", () => {
 });
 
 document.getElementById("btnContraste").addEventListener("click", () => {
+  document.body.classList.remove("conforto-visual");
   document.body.classList.toggle("alto-contraste");
+});
+
+document.getElementById("btnConforto")?.addEventListener("click", () => {
+  document.body.classList.remove("alto-contraste");
+  document.body.classList.toggle("conforto-visual");
 });
 
 document.querySelectorAll(".filtro-btn").forEach((btn) => {
@@ -90,13 +96,6 @@ document.getElementById("formCandidatura").addEventListener("submit", (e) => {
   e.target.reset();
   carregarSelectVagas();
 });
-document.getElementById("btnConforto").addEventListener("click", () => {
-  document.body.classList.remove("alto-contraste");
-  document.body.classList.toggle("conforto-visual");
-});
-document.getElementById("btnContraste").addEventListener("click", () => {
-  document.body.classList.remove("conforto-visual");
-  document.body.classList.toggle("alto-contraste");
-});
+
 carregarSelectVagas();
-renderizarVagas();  
+renderizarVagas();
