@@ -13,15 +13,28 @@
 body.alto-contraste {
   --bg: #000000;
   --card: #111111;
-  --text: #ffffff;
+  --text: #fde047;
   --muted: #facc15;
   --primary: #fde047;
   --primary-text: #000000;
-  --accent: #4ade80;
-  --border: #ffffff;
+  --accent: #fde047;
+  --border: #fde047;
 }
 
-* {
+body.conforto-visual {
+  --bg: #f6f1e7;
+  --card: #fcf9f2;
+  --text: #24292e;
+  --muted: #4b5563;
+  --primary: #1f5a7a;
+  --primary-text: #ffffff;
+  --accent: #15803d;
+  --border: #d8cfc0;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -32,6 +45,15 @@ body {
   line-height: 1.5;
   background: var(--bg);
   color: var(--text);
+}
+
+body.conforto-visual {
+  line-height: 1.65;
+}
+
+body.conforto-visual .card p,
+body.conforto-visual .card li {
+  max-width: 70ch;
 }
 
 .barra-acessibilidade {
@@ -167,6 +189,7 @@ textarea {
   margin-top: 12px;
   font-weight: bold;
 }
+
 .btn-link {
   display: inline-block;
   text-decoration: none;
@@ -180,19 +203,4 @@ textarea {
 
 .btn-link:hover {
   opacity: 0.92;
-}
-/* Modo Conforto visual (reduce el brillo y el deslumbramiento) */
-body.conforto-visual {
-  --bg: #f6f1e7;
-  --card-bg: #fcf9f2;
-  --text: #24292e;
-  --primary: #1f5a7a;
-  --primary-text: #ffffff;
-  --border: #d8cfc0;
-  line-height: 1.65;
-}
-
-body.conforto-visual .card p,
-body.conforto-visual .card li {
-  max-width: 70ch;
 }
